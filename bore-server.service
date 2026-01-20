@@ -1,0 +1,28 @@
+[Unit]
+Description=Bore Tunnel Server
+After=network.target
+Wants=network-online.target
+
+[Service]
+# Run as a non-root user for better security (recommended)
+User=root
+Group=nogroup
+# Or use your own user: User=yourusername
+
+# Adjust these to match your setup
+# ExecStart=/usr/local/bin/bore server --secret your_strong_secret_here --bind-tunnels 127.0.0.1
+# If bore is installed via cargo → usually in ~/.cargo/bin/bore
+# ExecStart=/home/yourusername/.cargo/bin/bore server --secret ...
+ExecStart=/root/.cargo/bin/bore server --secret supersecret --bind-tunnels 127.0.0.1
+
+Restart=always
+RestartSec=5s
+# Optional: limit resources
+LimitNOFILE=65535
+
+# Optional: log to journal only (cleaner)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
