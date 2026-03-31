@@ -49,6 +49,8 @@ Bore's default control port is 7835, so make sure this port is open and accessib
 ufw allow 7835
 ```
 
+> When working with Turborepo, use `bun run` directly (instead of `turbo run`) to launch Bore for the first time. Please note that Windows Security may attempt to quarantine the Bore executable. In that case, manually add it to the allowlist.
+
 # How it works
 
 Bore sets up a reverse tunnel from the local machine to the remote server, the remote server uses port 7835 for control by default, and port 4000 (set by client) for the tunneled service.
