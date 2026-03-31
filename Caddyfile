@@ -27,7 +27,18 @@ mathub.xyz {
 }
 
 payment-webhook-dev.mathub.xyz {
-	reverse_proxy localhost:4000
+	reverse_proxy 127.0.0.1:4000
+	log {
+		output file /var/log/caddy/access.log {
+			roll_size 10MB # Rotate when file exceeds this size
+			roll_keep 5 # Keep up to 5 old files
+			roll_keep_for 720h # Or keep files for 30 days (720 hours)
+			roll_at 00:00 # Optional: also rotate daily at midnight
+		}
+		# Optional: change format (default is JSON)
+		# format json
+		# format console   # Human-readable
+	}
 }
 
 # Refer to the Caddy docs for more information:
